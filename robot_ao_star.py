@@ -2,17 +2,16 @@ import tkinter as tk
 import random
 import heapq
 
-# ==========================
+
 # CONFIGURATION
-# ==========================
 
 GRID_SIZE = 15
 CELL = 40
 INITIAL_BATTERY = 40
 
-# ==========================
+
 # ENVIRONMENT CLASS
-# ==========================
+
 
 class Environment:
     def __init__(self):
@@ -48,9 +47,9 @@ class Environment:
             if pos not in self.obstacles:
                 self.food.add(pos)
 
-# ==========================
+
 # A* PATHFINDING
-# ==========================
+
 
 def heuristic(a, b):
     return abs(a[0]-b[0]) + abs(a[1]-b[1])
@@ -89,9 +88,9 @@ def astar(env, start, goal):
                     came[neighbor]=current
     return None
 
-# ==========================
+
 # AO* HIGH LEVEL DECISION
-# ==========================
+
 
 def ao_star_decision(env):
 
@@ -109,16 +108,15 @@ def ao_star_decision(env):
     # Otherwise go attack queen
     return env.queen
 
-# ==========================
+
 # GUI SIMULATION
-# ==========================
 
 class Simulation:
     def __init__(self):
         self.env = Environment()
 
         self.root = tk.Tk()
-        self.root.title("🤖 Advanced AO* Robot Simulation")
+        self.root.title("Advanced AO* Robot Simulation")
 
         self.canvas = tk.Canvas(self.root,
                                 width=GRID_SIZE*CELL,
@@ -221,5 +219,6 @@ class Simulation:
 # ==========================
 # RUN
 # ==========================
+
 
 Simulation()
